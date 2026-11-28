@@ -1,0 +1,255 @@
+# 邮件 HTML 写法指南
+
+> **前置条件：** 先阅读 [`../../lark-shared/SKILL.md`](../../lark-shared/SKILL.md) 了解通用安全规则。本文档定义 lark-cli mail 写信场景下的 HTML / CSS / URL 写法、LarkSuite mail-editor 原生格式、可复制片段。
+
+邮件正文经写信 shortcut（`+send` / `+draft-create` / `+reply` / `+reply-all` / `+forward`）或 `+draft-edit` 的 body op 写入；它们负责组装 EML，并内置 HTML lint，出于安全和格式适配会自动调整输入的 HTML。
+
+## 格式书写规范
+
+电子邮件的 HTML 受客户端兼容性与安全沙箱约束，跟 Web 浏览器 HTML 不是同一规范体系。下面是飞书邮箱 mail-editor 的原生格式写法。
+
+### 段落
+
+```html
+<p>文字</p>
+```
+
+### 标题
+
+```html
+<h1>一级标题（26px，自动加粗）</h1>
+<h2>二级标题（22px）</h2>
+<h3>三级标题（20px）</h3>
+<h4>四级标题（18px）</h4>
+```
+
+### 加粗
+
+```html
+<b>加粗文字</b>
+```
+
+### 斜体
+
+```html
+<i>斜体文字</i>
+```
+
+### 下划线
+
+```html
+<u>下划线文字</u>
+```
+
+### 删除线
+
+```html
+<s>删除文字</s>
+```
+
+### 字号
+
+```html
+<span style="font-size:18px">放大到 18px</span>
+```
+
+### 字体
+
+```html
+<span style="font-family:'Courier New',monospace">等宽字体</span>
+```
+
+### 文字颜色
+
+```html
+<span style="color:rgb(245,74,69)">红色文字</span>
+```
+
+### 换行
+
+```html
+第一行<br>第二行
+```
+
+### 分隔
+
+```html
+<hr>
+```
+
+### 列表
+
+```html
+<!-- 无序列表 -->
+<ul><li>项</li></ul>
+
+<!-- 有序列表 -->
+<ol><li>条</li></ol>
+
+<!-- 多级列表通用规则（适用于下面两个示例）：
+     - <ul>/<ol> 的直接子节点必须是 <li>，HTML 规范不允许 <ul> 直接套 <ul>
+     - 子列表必须嵌套在父 <li> 内，不要拆成多个独立 ol/ul 兄弟
+     - 每级 list-style-type 用不同符号区分层级（disc/circle/square 或 decimal/lower-alpha/lower-roman）
+     - 子级用 margin-left:24px 视觉缩进 -->
+
+<!-- 多级有序列表（全 ol 三级嵌套：decimal → lower-alpha → lower-roman） -->
+<ol data-list-number="true" style="margin:0px;padding-left:0px;list-style-position:inside">
+   <li class="temp-li number1" data-li-line="true" data-list="number1" data-ol-id="demo-ol" style="line-height:1.6;margin:4px 0;padding-left:0px;display:list-item;list-style-type:decimal;font-family:inherit;font-size:14px;list-style-position:inside" dir="auto">
+      <b><span style="font-family:inherit"><span style="color:rgb(31,35,41)">第一级（decimal）</span></span></b>
+      <ol data-list-number="true" style="margin:0px 0px 0px 24px;padding-left:0px;list-style-position:inside">
+         <li class="temp-li number2" data-li-line="true" data-list="number2" data-ol-id="demo-ol" style="line-height:1.6;margin:4px 0;padding-left:0px;display:list-item;list-style-type:lower-alpha;font-family:inherit;font-size:14px;list-style-position:inside" dir="auto">
+            <span style="font-family:inherit"><span style="color:rgb(31,35,41)">第二级（lower-alpha，缩进 24px）</span></span>
+            <ol data-list-number="true" style="margin:0px 0px 0px 24px;padding-left:0px;list-style-position:inside">
+               <li class="temp-li number3" data-li-line="true" data-list="number3" data-ol-id="demo-ol" style="line-height:1.6;margin:4px 0;padding-left:0px;display:list-item;list-style-type:lower-roman;font-family:inherit;font-size:14px;list-style-position:inside" dir="auto">
+                  <span style="font-family:inherit"><span style="color:rgb(31,35,41)">第三级（lower-roman，再缩进 24px）</span></span>
+               </li>
+            </ol>
+         </li>
+         <li class="temp-li number2" data-li-line="true" data-list="number2" data-ol-id="demo-ol" style="line-height:1.6;margin:4px 0;padding-left:0px;display:list-item;list-style-type:lower-alpha;font-family:inherit;font-size:14px;list-style-position:inside" dir="auto">
+            <span style="font-family:inherit"><span style="color:rgb(31,35,41)">第二级（同层）</span></span>
+         </li>
+      </ol>
+   </li>
+   <li class="temp-li number1" data-li-line="true" data-list="number1" data-ol-id="demo-ol" style="line-height:1.6;margin:4px 0;padding-left:0px;display:list-item;list-style-type:decimal;font-family:inherit;font-size:14px;list-style-position:inside" dir="auto">
+      <b><span style="font-family:inherit"><span style="color:rgb(31,35,41)">第一级（接续编号）</span></span></b>
+   </li>
+</ol>
+
+<!-- 多级无序列表（全 ul 三级嵌套：disc → circle → square） -->
+<ul data-list-bullet="true" style="margin:0px;padding-left:0px;list-style-position:inside">
+   <li class="temp-li bullet1" data-li-line="true" data-list="bullet1" style="line-height:1.6;margin:4px 0;padding-left:0px;display:list-item;list-style-type:disc;font-family:inherit;font-size:14px;list-style-position:inside" dir="auto">
+      <span style="font-family:inherit"><span style="color:rgb(31,35,41)">第一级（disc）</span></span>
+      <ul data-list-bullet="true" style="margin:0px 0px 0px 24px;padding-left:0px;list-style-position:inside">
+         <li class="temp-li bullet2" data-li-line="true" data-list="bullet2" style="line-height:1.6;margin:4px 0;padding-left:0px;display:list-item;list-style-type:circle;font-family:inherit;font-size:14px;list-style-position:inside" dir="auto">
+            <span style="font-family:inherit"><span style="color:rgb(31,35,41)">第二级（circle，缩进 24px）</span></span>
+            <ul data-list-bullet="true" style="margin:0px 0px 0px 24px;padding-left:0px;list-style-position:inside">
+               <li class="temp-li bullet3" data-li-line="true" data-list="bullet3" style="line-height:1.6;margin:4px 0;padding-left:0px;display:list-item;list-style-type:square;font-family:inherit;font-size:14px;list-style-position:inside" dir="auto">
+                  <span style="font-family:inherit"><span style="color:rgb(31,35,41)">第三级（square，再缩进 24px）</span></span>
+               </li>
+            </ul>
+         </li>
+         <li class="temp-li bullet2" data-li-line="true" data-list="bullet2" style="line-height:1.6;margin:4px 0;padding-left:0px;display:list-item;list-style-type:circle;font-family:inherit;font-size:14px;list-style-position:inside" dir="auto">
+            <span style="font-family:inherit"><span style="color:rgb(31,35,41)">第二级（同层）</span></span>
+         </li>
+      </ul>
+   </li>
+   <li class="temp-li bullet1" data-li-line="true" data-list="bullet1" style="line-height:1.6;margin:4px 0;padding-left:0px;display:list-item;list-style-type:disc;font-family:inherit;font-size:14px;list-style-position:inside" dir="auto">
+      <span style="font-family:inherit"><span style="color:rgb(31,35,41)">第一级（同层）</span></span>
+   </li>
+</ul>
+```
+
+### 表格
+
+```html
+  <table style="border-collapse:collapse">
+    <thead>
+      <tr style="background-color:rgb(242,243,245)">
+        <th rowspan="2" style="border:1px solid rgb(222,224,227);padding:8px;vertical-align:middle">A</th>
+        <th colspan="2" style="border:1px solid rgb(222,224,227);padding:8px;text-align:center">B</th>
+        <th rowspan="2" style="border:1px solid rgb(222,224,227);padding:8px;vertical-align:middle">C</th>
+      </tr>
+      <tr style="background-color:rgb(242,243,245)">
+        <th style="border:1px solid rgb(222,224,227);padding:8px">B1</th>
+        <th style="border:1px solid rgb(222,224,227);padding:8px">B2</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="border:1px solid rgb(222,224,227);padding:8px">a1</td>
+        <td style="border:1px solid rgb(222,224,227);padding:8px">b1-1</td>
+        <td style="border:1px solid rgb(222,224,227);padding:8px">b2-1</td>
+        <td style="border:1px solid rgb(222,224,227);padding:8px">c1</td>
+      </tr>
+      <tr>
+        <td style="border:1px solid rgb(222,224,227);padding:8px">a2</td>
+        <td style="border:1px solid rgb(222,224,227);padding:8px">b1-2</td>
+        <td style="border:1px solid rgb(222,224,227);padding:8px">b2-2</td>
+        <td style="border:1px solid rgb(222,224,227);padding:8px">c2</td>
+      </tr>
+    </tbody>
+  </table>
+```
+
+### 链接
+
+```html
+<a href="https://www.larkoffice.com" style="color:rgb(20,86,240);text-decoration:none">链接文字</a>
+```
+
+### AT 用户
+
+```html
+<a id="at-user-1" href="mailto:user@example.com" style="cursor:pointer;color:rgb(20,86,240);padding:2px;text-decoration:none;border-radius:999em;margin:0px 2px">@姓名</a>
+```
+
+**必填字段** `id="at-user-N"`、`mailto:` 和姓名文本
+
+### 引用
+
+```html
+<blockquote style="padding-left:12px;color:rgb(100,106,115);border-left:2px solid rgb(187,191,196);margin:0px">引用文字</blockquote>
+```
+
+### 文字强调
+
+```html
+<b><span style="font-family:inherit"><span style="color:rgb(245,74,69)">红色加粗</span></span></b>
+<i><span style="font-family:inherit"><span style="color:rgb(0,0,0)">斜体</span></span></i>
+<u><span style="font-family:inherit"><span style="color:rgb(0,0,0)">下划线</span></span></u>
+<s><span style="font-family:inherit"><span style="color:rgb(0,0,0)">删除线</span></span></s>
+```
+
+### 居中 / 左对齐 / 右对齐
+
+```html
+<div style="text-align:center">居中</div>
+<div style="text-align:left">左对齐（默认）</div>
+<div style="text-align:right">右对齐</div>
+```
+
+### 盒模型
+
+```html
+<div style="margin:8px;padding:12px;width:300px">外边距 8px / 内边距 12px / 宽度 300px</div>
+```
+
+### 边框
+
+```html
+<div style="border:1px solid rgb(222,224,227);border-radius:8px;padding:8px">圆角描边</div>
+```
+
+### 透明
+
+```html
+<span style="opacity:0.5">半透明文字</span>
+```
+
+### URL scheme
+
+```html
+<a href="https://example.com">外链</a>
+<a href="mailto:user@example.com">邮件链接</a>
+<img src="cid:abc"> <!-- 内嵌图片，配合 --inline 参数 -->
+<img src="data:image/png;base64,iVBOR..."> <!-- base64 内嵌图片 -->
+```
+
+## 写信 shortcut 的 lint 返回值
+
+写信链路（`+send` / `+draft-create` / `+reply` / `+reply-all` / `+forward` / `+draft-edit` body op）调用 `emlbuilder` 之前会强制 lint 净化 HTML，但 **默认 envelope 不携带任何 lint 字段**（既无 `*_count` 也无 finding 数组），envelope 保持小巧供 AI 消费。每个写信 shortcut 默认 envelope 的字段集合：
+
+| 字段 | 出现条件 | 说明 |
+|------|---------|------|
+| `compose_hint` | 6 个 shortcut 默认都附 | 固定英文文案，提示 AI / 用户在组合 HTML 前阅读本文 |
+| `draft_edit_hint` | **仅** `+draft-create` 默认附（其他 5 个 shortcut 不附） | 固定英文文案，提示拿到 `draft_id` 后改稿走 `+draft-edit --draft-id <id>` 而不是重跑 `+draft-create` 产生重复草稿 |
+| `draft_id` / `message_id` | OAPI 写入成功后写回 | `+draft-create` / `+draft-edit` 及未带 `--confirm-send` 的 `+send` / `+reply` / `+reply-all` / `+forward` 返回 `draft_id`；带 `--confirm-send` 发送后返回 `message_id` |
+
+加了 `--show-lint-details` 后 envelope 同时返回 `lint_applied[]` / `original_blocked[]` 两个完整 Finding 数组（每条含 `rule_id` / `severity` / `tag_or_attr` / `excerpt` / `hint`），**不再返回任何 `*_count` 字段** —— 调用方需要 count 时直接 `len(lint_applied)` / `len(original_blocked)`。
+
+只预览 lint 会怎么改 HTML 时用 [`+lint-html`](./lark-mail-lint-html.md)，它返回 `cleaned_html`，加 `--show-lint-details` 时另返回 `warnings[]` / `errors[]`。
+
+## 相关文档
+
+- [`+lint-html` 用法](./lark-mail-lint-html.md)
+- 写信 shortcut: [`+send`](./lark-mail-send.md) / [`+draft-create`](./lark-mail-draft-create.md) / [`+reply`](./lark-mail-reply.md) / [`+reply-all`](./lark-mail-reply-all.md) / [`+forward`](./lark-mail-forward.md) / [`+draft-edit`](./lark-mail-draft-edit.md)

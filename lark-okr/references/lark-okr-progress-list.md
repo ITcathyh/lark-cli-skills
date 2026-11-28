@@ -1,0 +1,59 @@
+# okr +progress-list
+
+获取目标（Objective）或关键结果（Key Result）的一页进展记录列表，支持外部控制翻页。
+
+## 推荐命令
+
+```bash
+# 获取目标进展记录第一页 (默认页大小为 100，一般不用翻页)
+lark-cli okr +progress-list \
+  --target-id 1234567890123456789 \
+  --target-type objective
+```
+
+`--target-id` 取自 `+cycle-detail`。
+
+## 输出
+
+返回 JSON：
+
+```json
+{
+  "progress_list": [
+    {
+      "progress_id": "1234567890123456789",
+      "modify_time": "2025-01-15 10:30:00",
+      "content": "{...}",
+      "progress_rate": {
+        "percent": 80.0,
+        "status": "done"
+      }
+    }
+  ],
+  "has_more": true,
+  "page_token": "7000000000000000002"
+}
+```
+
+其中：
+
+- `progress_list` — 进展记录数组
+- `has_more` 和 `page_token` 用于外部控制翻页；`has_more=true` 时，用 `--page-token` 原样传入本次返回的 `page_token` 获取下一页。
+- `content` 字段是 JSON 字符串，为 OKR ContentBlock 富文本格式。请参考 [lark-okr-contentblock.md](lark-okr-contentblock.md) 了解详细信息。
+- `progress_rate.status` 返回可读字符串：`normal`（正常）、`overdue`（逾期）、`done`（已完成）。
+
+## 与 +progress-get 的区别
+
+| 命令             | 用途                               | API 版本 |
+|------------------|------------------------------------|----------|
+| `+progress-list` | 分页获取某个目标/关键结果的进展记录 | v2       |
+| `+progress-get`  | 根据进展记录 ID 获取单条记录        | v1       |
+
+`+progress-list` 返回的 `progress_list` 数组中每条记录的结构与 `+progress-get` 返回的 `progress` 结构相同。
+
+## 参考
+
+- [lark-okr](../SKILL.md) -- 所有 OKR 命令(shortcut 和 API 接口)
+- [ContentBlock 格式](lark-okr-contentblock.md) -- 进展内容使用的富文本格式
+- [lark-okr-progress-get](lark-okr-progress-get.md) -- 根据 ID 获取单条进展记录
+- [lark-okr-progress-create](lark-okr-progress-create.md) -- 创建进展记录
