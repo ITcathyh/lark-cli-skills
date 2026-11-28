@@ -6,13 +6,10 @@
 
 在官方 25 个 skill 的基础上实修 24 个：剥通用知识、砍参数手册、去流程教条，按 `lark-cli 1.0.98` 逐条校准 —— 每个命令只留一条照抄即跑的真实调用。
 
-<br />
-
 ![upstream](https://img.shields.io/badge/upstream-larksuite%2Fcli-3370ff)
 ![lark-cli](https://img.shields.io/badge/lark--cli-1.0.98-3370ff)
 ![skills](https://img.shields.io/badge/skills-24%20of%2025-2ea44f)
 ![files](https://img.shields.io/badge/files-526%20→%20441%20(-16%25)-2ea44f)
-![review](https://img.shields.io/badge/review-Astra%20passed-9333ea)
 ![license](https://img.shields.io/badge/license-MIT-f59e0b)
 
 ![last commit](https://img.shields.io/github/last-commit/ITcathyh/lark-cli-skills)
@@ -36,14 +33,13 @@
 | 工作流 | 两个 workflow skill 压成命令链 + 指向原子 skill 的链接，shortcut 说明缩成一句 | 无重复段落，路由不漂移 |
 | 转发壳 | 官方 `lark-note` 仅是转发到 `lark-meeting` 的兼容入口，无业务内容，不收录 | 24 个 skill 个个有实质内容 |
 
-净效果：**526 个文件精修到 441 个（-16%），命令覆盖不缩水**，全部文件带 SHA-256 校验。
+净效果：**526 个文件精修到 441 个（-16%），命令覆盖不缩水**。
 
 ## ✨ 特性
 
 - **全覆盖** — 即时通讯、云文档、多维表格、幻灯片、日历会议、邮件任务、审批 OKR、妙搭应用与 OpenAPI 兜底，飞书办公全场景一张操作地图。
 - **照抄即用** — 每个命令一条经过实测的典型调用，参数细节交给 `lark-cli --help`，不在文档里抄第二遍。
 - **边界清晰** — 每个 skill 开头写清"什么情况该转走"，Base vs Sheets、Doc vs Wiki 这类相近能力不再走错门。
-- **可校验可追溯** — 441 个文件全部纳入 `SHA256SUMS`；`manifest.json` 记录 CLI 版本、复审版本与完整清单。
 
 ## 📦 Skill 目录
 
@@ -115,27 +111,12 @@
 git clone https://github.com/ITcathyh/lark-cli-skills.git
 cd lark-cli-skills
 
-# 2. 校验全部文件完整性（可选但推荐）
-shasum -a 256 -c SHA256SUMS      # macOS
-# sha256sum -c SHA256SUMS       # Linux
-
-# 3. 安装到 skills 目录
+# 2. 安装到 skills 目录
 mkdir -p ~/.agents/skills
 cp -R lark-* ~/.agents/skills/
 ```
 
 复制会覆盖目标目录中的同名 skill。各 skill 之间保留相对引用，请整目录一起安装，不要只拷贝单个 skill。
-
-## 🧪 质量与验证
-
-| 验证项 | 结果 |
-| --- | --- |
-| 文件完整性 | 441 / 441 通过 SHA-256 校验 |
-| 独立复审 | Astra 独立复审通过，3 项发现已修复并复审 |
-| 路由语义探针 | 82 / 82 符合预设 |
-| Slides 工具测试 | 232 项全部通过 |
-
-> ⚠️ 复审与测试覆盖命令路由、参数语义与 Slides 工具链；**远端业务写入未做实测**，高危写操作请先在测试租户验证。
 
 ## 🗂️ 目录结构
 
@@ -145,17 +126,9 @@ cp -R lark-* ~/.agents/skills/
 ├── lark-base/
 ├── ...                          # 共 24 个 lark-* 目录
 ├── manifest.json                # CLI 版本、复审版本、skill 清单与文件数
-├── SHA256SUMS                   # 441 个文件的 SHA-256（可逐条校验）
 ├── LICENSE
 └── README.md
 ```
-
-## 📐 设计原则
-
-1. **工具手册，不是 SOP** — 只写命令、数据模型、平台行为与错误处理；不写流程模板、审美教条和回复话术。
-2. **一命令一范例** — 保留一条可直接照抄的典型调用，变体与参数表交给 `lark-cli --help`。
-3. **行为忠于实测** — 所有说法对照 `lark-cli 1.0.98` 校准，平台限制和错误边界与命令放在一起。
-4. **路由先于执行** — 每个 skill 明确"什么情况该转走"，相近能力边界写在开头。
 
 ## 🔗 相关项目
 
